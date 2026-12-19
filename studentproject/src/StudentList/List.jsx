@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
 function List(){
 
-    const [data, setData] = useState([]);
+    const [data, setData] = useState(() => {
+        return JSON.parse(localStorage.getItem("students")) || [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem("students", JSON.stringify(data));
+    }, [data]);
 
     function change(event){
         event.preventDefault();
@@ -11,22 +17,32 @@ function List(){
         let phno = document.getElementById("number").value;
         let em = document.getElementById("mail").value;
 
+        if(name.value == ''){
+            alert("Enter valid")
+        }else{
+        }
         let d = {
             name:name,
             phno:phno,
             em:em
         };
+        
 
         console.log(d);
         setData([...data,d]);
         
-        
-        
         event.target.reset();
     }
 
+    function del(i){
+        const update = data.filter((x,index)=>index!=i);
+        setData(update);
+        
+    }
 
-        const tableStyle = {
+
+
+    const tableStyle = {
         border: "1px solid black",
         borderCollapse: "collapse",
         width: "100%"
@@ -44,7 +60,7 @@ function List(){
             <div>
                 <form onSubmit={change}>
                     <label>StudentName:</label>
-                    <input type="text" id="stdname"/>
+                    <input type="text" id="stdname" required/>
                     <br/><br/>
                     <label>Mobile:</label>
                     <input type="number" id="number"/>
@@ -67,6 +83,7 @@ function List(){
                         <th style={cellStyle}>Student name</th>
                         <th style={cellStyle}>Mobile number</th>
                         <th style={cellStyle}>Email</th>
+                        <th style={cellStyle}>Delete</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -77,6 +94,7 @@ function List(){
                                 <td style={cellStyle}>{x.name}</td>
                                 <td style={cellStyle}>{x.phno}</td>
                                 <td style={cellStyle}>{x.em}</td>
+                                <button style={cellStyle} onClick={()=>{del(index)}}>delete</button>
                             </tr>
                         ))
                     }
