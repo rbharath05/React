@@ -1,4 +1,5 @@
 import { useState,useEffect } from "react";
+import UI from "./UI";
 
 function List(){
 
@@ -63,10 +64,10 @@ function List(){
                     <input type="text" id="stdname" required/>
                     <br/><br/>
                     <label>Mobile:</label>
-                    <input type="number" id="number"/>
+                    <input type="number" id="number" required/>
                     <br/><br/>
                     <label>Email:</label>
-                    <input type="email" id="mail"/>
+                    <input type="email" id="mail" required/>
                     <br/><br/>
                     <button type="submit">submit</button>
                 </form>
@@ -102,6 +103,8 @@ function List(){
                 </table>
             )
         }
+
+        <UI/>
         </>
     )
 }
